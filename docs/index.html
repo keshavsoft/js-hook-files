@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>js-hook-files</title>
+  <style>
+    :root { --ink:#0f172a; --muted:#475569; --line:#e2e8f0; --accent:#0f52ba; --wash:#f8fafc; }
+    * { box-sizing:border-box; }
+    body { margin:0; font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif; color:var(--ink); background:var(--wash); }
+    header { padding:14px max(24px,calc((100% - 920px)/2)); background:#fff; border-bottom:1px solid var(--line); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px; }
+    .brand { font-weight:800; color:var(--accent); text-decoration:none; }
+    nav { display:flex; gap:16px; font-size:14px; }
+    a { color:var(--accent); text-decoration:none; } a:hover { text-decoration:underline; }
+    main { max-width:860px; margin:36px auto; padding:0 24px 64px; }
+    h1 { font-size:clamp(26px,4vw,36px); margin:0 0 10px; }
+    p { color:var(--muted); }
+    pre { background:#0f172a; color:#e2e8f0; padding:16px 18px; border-radius:10px; overflow-x:auto; font-size:13.5px; }
+    code { background:#e2e8f0; padding:2px 5px; border-radius:4px; font-size:0.9em; }
+    pre code { background:none; padding:0; color:inherit; }
+    footer { max-width:860px; margin:0 auto; padding:18px 24px 40px; border-top:1px solid var(--line); font-size:13.5px; color:var(--muted); }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="./index.html">js-hook-files</a>
+    <nav>
+      <a href="https://www.npmjs.com/package/js-hook-files" target="_blank" rel="noopener noreferrer">npm ↗</a>
+      <a href="https://github.com/keshavsoft/js-hook-files" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      <a href="https://keshavsoft.github.io/js-hook-file/" target="_blank" rel="noopener noreferrer">js-hook-file ↗</a>
+    </nav>
+  </header>
+  <main>
+    <h1>Auto-hook every present file into <code>app.js</code></h1>
+    <p>Zero arguments. Reads <code>rules.app.canHook</code> and <code>mappings</code> from <code>json-api-builder-input</code>, checks which files physically exist in <code>process.cwd()</code>, and calls <code>js-hook-file</code> under the hood for each one.</p>
+    <pre><code>cd my-hono-api
+npx js-hook-files</code></pre>
+    <h2>2 Clean Stages (<code>src/v1/</code>)</h2>
+    <p><strong>1. discoverFiles</strong> — pulls <code>rules.app.canHook</code> + <code>mappings</code> from <code>json-api-builder-input</code> and checks disk presence.<br>
+    <strong>2. hookPresentFiles</strong> — delegates every present file to <code>js-hook-file</code> and returns the execution summary.</p>
+  </main>
+  <footer>MIT © KeshavSoft · Powered by <code>json-api-builder-input</code> &amp; <code>js-hook-file</code></footer>
+</body>
+</html>
