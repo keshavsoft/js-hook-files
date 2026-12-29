@@ -1,1 +1,1 @@
-export { hookFiles, hookFiles as default } from "./v1/index.js";
+export * from "./v2/index.js";
