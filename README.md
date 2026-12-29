@@ -1,45 +1,30 @@
 # js-hook-files
 
-[![npm version](https://badge.fury.io/js/js-hook-files.svg)](https://www.npmjs.com/package/js-hook-files) [![docs](https://img.shields.io/badge/docs-GitHub%20Pages-0f766e)](https://keshavsoft.github.io/js-hook-files/)
+[![npm version](https://badge.fury.io/js/js-hook-files.svg)](https://www.npmjs.com/package/js-hook-files)
+[![GitHub Pages](https://img.shields.io/badge/docs-GitHub%20Pages-0f766e)](https://keshavsoft.github.io/js-hook-files/)
+[![GitHub](https://img.shields.io/badge/repo-GitHub-181717)](https://github.com/keshavsoft/js-hook-files)
 
-Zero-argument auto-hooker for **`app.js`**. Reads `rules.app.canHook` and `mappings` from [`json-api-builder-input`](https://www.npmjs.com/package/json-api-builder-input), checks which files physically exist on disk, hooks every present file via [`js-hook-file`](https://www.npmjs.com/package/js-hook-file), and prints a clean **Execution Summary**.
+Zero-argument auto-hooker for **`app.js`**. In **`src/v2/` (`1.2.1`)**, it supports both:
+
+- **Schema-driven mode (`./schemas/*.json` present):** discovers `<table>/{create,read,update,delete}.js` and hooks unique imports (`patientsCreate`, `bookingsRead`, …) + prefixed routes (`/patients/create`, `/bookings/read`, …) into `app.js`.
+- **Root mode (no `./schemas/`):** falls back to `rules.app.canHook` and `mappings` from [`json-api-builder-input`](https://www.npmjs.com/package/json-api-builder-input).
 
 ## Quick Start (`npx`)
 
 ```bash
-cd my-hono-api
+cd my-api
 npx js-hook-files
+npx js-hook-files --json
 ```
 
-Output:
+## Links
 
-```text
-Execution Summary -> app.js
-  hooked   read.js                (NEED_BOTH)
-  hooked   createAndRedirect.js   (NEED_BOTH)
-  skipped  update.js              (already hooked)
-  missing  routes.js              (not on disk)
-
-Done! hooked=2, skipped=1, missing=1, errors=0
-```
-
-Pass `--json` for machine-readable output.
-
-## Structure
-
-```text
-js-hook-files/
-├── bin/cli.js                  # npx CLI entry (zero args)
-├── src/
-│   ├── index.js                # Root barrel exporting hookFiles
-│   └── v1/
-│       ├── index.js            # Clean orchestrator
-│       ├── discoverFiles/      # Reads input rules/mappings & checks disk
-│       └── hookPresentFiles/   # Calls js-hook-file for each present file
-└── docs/index.html             # GitHub Pages docs
-```
-
----
+- **npm:** [https://www.npmjs.com/package/js-hook-files](https://www.npmjs.com/package/js-hook-files)
+- **Docs (GitHub Pages):** [https://keshavsoft.github.io/js-hook-files/](https://keshavsoft.github.io/js-hook-files/)
+- **GitHub:** [https://github.com/keshavsoft/js-hook-files](https://github.com/keshavsoft/js-hook-files)
 
 Powered by [`json-api-builder-input`](https://www.npmjs.com/package/json-api-builder-input) and [`js-hook-file`](https://www.npmjs.com/package/js-hook-file).
-# js-hook-files
+
+## License
+
+MIT © [KeshavSoft](https://github.com/keshavsoft)
